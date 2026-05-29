@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa-IR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>کفش مهدیس | فروشگاه تخصصی کفش</title>
+    <meta name="description" content="خرید آنلاین جدیدترین مدل‌های کفش اسپرت، رسمی، کالج و طبی با بهترین قیمت و کیفیت">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #c17b4c;
+            --primary-dark: #9a5a2e;
+            --primary-light: #f5e6d9;
+            --dark: #1a1a2e;
+            --gray: #f8f9fc;
+            --gray-dark: #6c6c7a;
+            --white: #ffffff;
+            --border: #edeef2;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+            --radius: 24px;
+            --radius-sm: 16px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            direction: rtl;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(8px);
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 75px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+        }
+        .logo span {
+            color: var(--primary);
+        }
+        .nav {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--dark);
+            transition: 0.2s;
+        }
+        .nav a:hover {
+            color: var(--primary);
+        }
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            position: relative;
+            color: var(--dark);
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--primary);
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .hero {
+            margin: 24px 0 32px;
+        }
+        .hero-slide {
+            background: linear-gradient(135deg, #faf3eb 0%, #f5e8de 100%);
+            border-radius: var(--radius);
+            padding: 50px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .hero-content h2 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .hero-content p {
+            color: var(--gray-dark);
+            margin: 20px 0 30px;
+            max-width: 460px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .hero-image img {
+            max-width: 380px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .categories {
+            margin: 60px 0;
+        }
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .cats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .cat-card {
+            background: var(--gray);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            padding: 32px 20px;
+            transition: 0.25s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .cat-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        .cat-card i {
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .brand-strip {
+            background: var(--gray);
+            padding: 40px 0;
+            margin: 40px 0;
+            border-radius: var(--radius-sm);
+        }
+        .brand-logos {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .brand-logos img {
+            height: 45px;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+        .brand-logos img:hover {
+            opacity: 1;
+        }
+
+        .products-section {
+            margin: 60px 0;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            transition: 0.25s;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        .product-img {
+            background: #fdfaf7;
+            text-align: center;
+            padding: 28px 20px;
+            position: relative;
+            min-height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-img img {
+            max-height: 180px;
+            width: auto;
+            object-fit: contain;
+            transition: 0.3s;
+            border-radius: 12px;
+        }
+        .product-img img:hover {
+            transform: scale(1.02);
+        }
+        .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .brand-badge {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .product-info {
+            padding: 18px;
+        }
+        .product-title {
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .price {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .current-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .old-price {
+            font-size: 0.8rem;
+            color: var(--gray-dark);
+            text-decoration: line-through;
+        }
+        .add-cart {
+            width: 100%;
+            background: var(--gray);
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .add-cart:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .offer-banner {
+            background: linear-gradient(135deg, #2c2c36 0%, #1e1e28 100%);
+            border-radius: var(--radius);
+            padding: 50px 40px;
+            margin: 60px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .offer-text h3 {
+            color: white;
+            font-size: 36px;
+            font-weight: 700;
+        }
+        .offer-text p {
+            color: #b0b0c0;
+            margin-top: 12px;
+        }
+        .offer-btn {
+            background: var(--primary);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .testimonials {
+            background: var(--gray);
+            border-radius: var(--radius);
+            padding: 60px 40px;
+            margin: 60px 0;
+            text-align: center;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow);
+        }
+        .testimonial-card i {
+            color: var(--primary);
+            font-size: 30px;
+            margin-bottom: 16px;
+        }
+        .testimonial-card p {
+            color: var(--gray-dark);
+            margin: 16px 0;
+        }
+        .stars {
+            color: #f5a623;
+            margin-bottom: 12px;
+        }
+
+        .features {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 60px 0;
+        }
+        .feature {
+            flex: 1;
+            background: var(--gray);
+            padding: 32px 24px;
+            text-align: center;
+            border-radius: var(--radius-sm);
+        }
+        .feature i {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .newsletter {
+            background: var(--primary-light);
+            border-radius: var(--radius);
+            padding: 50px;
+            text-align: center;
+            margin: 60px 0;
+        }
+        .newsletter h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 30px auto 0;
+            flex-wrap: wrap;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-family: inherit;
+        }
+        .newsletter-form button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .footer {
+            background: #1a1a22;
+            color: #aaa;
+            margin-top: 60px;
+            padding: 50px 0 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 10px;
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 20px;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 200;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -460px;
+            width: 460px;
+            height: 100vh;
+            background: white;
+            z-index: 210;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            padding: 28px;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            background: var(--gray);
+            padding: 12px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+        .cart-item img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .qty-control {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .qty-control button {
+            width: 26px;
+            height: 26px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+        }
+        .cart-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .checkout-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 520px;
+            max-width: 92%;
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            z-index: 300;
+            display: none;
+            box-shadow: 0 40px 60px rgba(0, 0, 0, 0.3);
+        }
+        .checkout-modal.open {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            font-family: inherit;
+        }
+
+        @media (max-width: 860px) {
+            .nav {
+                display: none;
+            }
+            .cats-grid, .testimonial-grid, .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .brand-logos img {
+                height: 30px;
+            }
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+        @media (max-width: 560px) {
+            .hero-content h2 {
+                font-size: 32px;
+            }
+            .products-grid, .cats-grid, .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo">مهدیس<span>شوز</span></div>
+        <ul class="nav">
+            <li><a href="#">خانه</a></li>
+            <li><a href="#">کفش مردانه</a></li>
+            <li><a href="#">کفش زنانه</a></li>
+            <li><a href="#">حراج ویژه</a></li>
+            <li><a href="#">برندها</a></li>
+            <li><a href="#">مجله مد</a></li>
+        </ul>
+        <div class="header-icons">
+            <button class="icon-btn"><i class="far fa-heart"></i></button>
+            <button class="icon-btn" id="cartOpenBtn"><i class="fas fa-bag-shopping"></i><span id="cartCount" class="cart-count">0</span></button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container hero">
+        <div class="swiper heroSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide hero-slide">
+                    <div class="hero-content">
+                        <h2>کفش‌های اسپرت<br>جدید ۲۰۲۵</h2>
+                        <p>مجموعه‌ای از جدیدترین مدل‌های کفش با کیفیت عالی و گارانتی اصالت</p>
+                        <button class="btn-primary shopNowBtn">مشاهده محصولات</button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?w=500&h=400&fit=crop" alt="کفش اسپرت">
+                    </div>
+                </div>
+                <div class="swiper-slide hero-slide">
+                    <div class="hero-content">
+                        <h2>تخفیف ویژه<br>تا ۴۰ درصد</h2>
+                        <p>فرصت استثنایی برای خرید کفش‌های باکیفیت و اصل</p>
+                        <button class="btn-primary shopNowBtn">خرید با تخفیف</button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?w=500&h=400&fit=crop" alt="کفش رسمی">
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+
+    <div class="container categories">
+        <h2 class="section-title">دسته‌بندی محصولات</h2>
+        <div class="cats-grid">
+            <div class="cat-card"><i class="fas fa-running"></i><h3>کفش ورزشی</h3><p>۲۴ مدل جدید</p></div>
+            <div class="cat-card"><i class="fas fa-user-tie"></i><h3>کفش رسمی</h3><p>۱۸ مدل لوکس</p></div>
+            <div class="cat-card"><i class="fas fa-shoe-prints"></i><h3>کفش کالج</h3><p>۳۲ مدل روز</p></div>
+            <div class="cat-card"><i class="fas fa-hiking"></i><h3>کفش طبی</h3><p>۱۲ مدل خاص</p></div>
+        </div>
+    </div>
+
+    <div class="container brand-strip">
+        <div class="brand-logos">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Adidas">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Puma_logo.svg" alt="Puma">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Converse_logo.svg" alt="Converse">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Vans_logo.svg" alt="Vans">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/ASICS_logo.svg" alt="ASICS">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Reebok_logo.svg" alt="Reebok">
+        </div>
+    </div>
+
+    <div class="container products-section">
+        <div class="section-header">
+            <h2>🔥 پرفروش‌ترین محصولات</h2>
+            <a href="#" class="view-all">مشاهده همه ←</a>
+        </div>
+        <div id="featuredGrid" class="products-grid"></div>
+    </div>
+
+    <div class="container offer-banner">
+        <div class="offer-text">
+            <h3>حراج بزرگ پاییزه مهدیس</h3>
+            <p>تا ۴۰٪ تخفیف ویژه برای ۱۰۰ خریدار اول + ارسال رایگان + گارانتی ۱۸ ماهه اصالت</p>
+        </div>
+        <button class="offer-btn shopNowBtn">خرید فوری</button>
+    </div>
+
+    <div class="container products-section">
+        <div class="section-header">
+            <h2>🆕 جدیدترین محصولات</h2>
+            <a href="#" class="view-all">مشاهده همه ←</a>
+        </div>
+        <div id="latestGrid" class="products-grid"></div>
+    </div>
+
+    <div class="container testimonials">
+        <h2 class="section-title">نظر مشتریان ما</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <i class="fas fa-user-circle"></i>
+                <div class="stars">★★★★★</div>
+                <p>"کیفیت کفش‌ها فوق‌العاده است. اصل بودن کالا رو میشه از بسته‌بندی و محصول فهمید. حتما دوباره خرید میکنم."</p>
+                <strong>محمد رضایی</strong>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-user-circle"></i>
+                <div class="stars">★★★★★</div>
+                <p>"خیلی سریع به دستم رسید. کفش Nike Air Max دقیقا همون چیزی بود که میخواستم. ممنون از تیم مهدیس."</p>
+                <strong>سارا احمدی</strong>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-user-circle"></i>
+                <div class="stars">★★★★★</div>
+                <p>"تنوع محصولات عالیه. قیمت‌ها نسبت به بازار واقعا مناسبتره. قطعا به دوستانم معرفی میکنم."</p>
+                <strong>علی کریمی</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="container features">
+        <div class="feature"><i class="fas fa-truck-fast"></i><h3>ارسال رایگان</h3><p>برای خرید بالای ۱ میلیون تومان</p></div>
+        <div class="feature"><i class="fas fa-rotate-left"></i><h3>بازگشت ۷ روزه</h3><p>ضمانت بازگشت وجه بدون سوال</p></div>
+        <div class="feature"><i class="fas fa-shield"></i><h3>ضمانت اصل بودن</h3><p>کلیه محصولات اورجینال و ضمانت شده</p></div>
+        <div class="feature"><i class="fas fa-headset"></i><h3>پشتیبانی ۲۴/۷</h3><p>مشاوره تخصصی رایگان</p></div>
+    </div>
+
+    <div class="container newsletter">
+        <h3>عضویت در خبرنامه</h3>
+        <p>اولین نفری باشید که از تخفیف‌ها و محصولات جدید با خبر می‌شوید</p>
+        <div class="newsletter-form">
+            <input type="email" placeholder="ایمیل خود را وارد کنید">
+            <button>عضویت</button>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>کفش مهدیس</h4>
+                <p>نمایندگی رسمی فروش محصولات نایک، آدیداس، پوما، کنورس و ونس در ایران - ارائه‌دهنده باکیفیت‌ترین کفش‌های جهان با گارانتی اصالت</p>
+            </div>
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <ul><li>محصولات جدید</li><li>حراج ویژه</li><li>بلاگ مد و فشن</li><li>سوالات متداول</li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>خدمات مشتریان</h4>
+                <ul><li>بازگشت کالا</li><li>گارانتی اصالت</li><li>شرایط ارسال</li><li>تماس با ما</li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>شبکه‌های اجتماعی</h4>
+                <div class="social-icons"><i class="fab fa-instagram"></i><i class="fab fa-telegram"></i><i class="fab fa-whatsapp"></i><i class="fab fa-twitter"></i></div>
+                <p style="margin-top:20px;">تلفن پشتیبانی: ۰۲۱-۸۸۵۵۴۴۳۲</p>
+                <p>ایمیل: support@mahdisshoes.com</p>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 30px; border-top: 1px solid #333;">© ۲۰۲۵ تمامی حقوق محفوظ است | فروشگاه کفش مهدیس - نماینده رسمی برندهای معتبر جهان</div>
+    </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h3>سبد خرید من</h3><button id="closeCartBtn" style="font-size:28px; background:none; border:none;">&times;</button></div>
+    <div id="cartItemsList" class="cart-items"></div>
+    <div class="cart-footer">
+        <div style="display:flex; justify-content:space-between; font-weight:800;"><span>مجموع:</span><span id="cartTotal">0</span><span> تومان</span></div>
+        <button id="checkoutBtn" class="btn-primary" style="width:100%; margin-top:18px;">تسویه حساب</button>
+    </div>
+</div>
+
+<div id="checkoutModal" class="checkout-modal">
+    <div style="display:flex; justify-content:space-between;"><h3>تکمیل سفارش</h3><button id="closeModalBtn" style="font-size:26px; background:none; border:none;">&times;</button></div>
+    <form id="orderForm">
+        <div class="form-group"><input type="text" id="fullName" placeholder="نام و نام خانوادگی" required></div>
+        <div class="form-group"><input type="tel" id="phone" placeholder="شماره تماس" required></div>
+        <div class="form-group"><input type="text" id="address" placeholder="آدرس کامل" required></div>
+        <div class="form-group"><textarea rows="2" placeholder="توضیحات (اختیاری)"></textarea></div>
+        <div><strong>مبلغ نهایی: <span id="finalTotal">0</span> تومان</strong></div>
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:18px;">نهایی‌سازی و ثبت</button>
+        <p id="successMsg" style="display:none; color:#2e7d32; margin-top:12px;"></p>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // ========== محصولات با تصاویر واقعی کفش از Pexels (پایدار و همیشه در دسترس) ==========
+    const FEATURED_PRODUCTS = [
+        { id: 1, name: "کفش اسپرت ایر مکس", brand: "Nike Style", price: 3290000, oldPrice: 4190000, image: "https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?w=400&h=300&fit=crop", badge: "۲۲٪" },
+        { id: 2, name: "کفش رانینگ اولترا", brand: "Adidas Style", price: 3890000, oldPrice: 4990000, image: "https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg?w=400&h=300&fit=crop", badge: "۲۲٪" },
+        { id: 3, name: "کفش کلاسیک چرمی", brand: "Puma Style", price: 1890000, oldPrice: 2490000, image: "https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?w=400&h=300&fit=crop", badge: "۲۴٪" },
+        { id: 4, name: "کفش شوتیک کلاسیک", brand: "Converse Style", price: 1590000, oldPrice: null, image: "https://images.pexels.com/photos/267202/pexels-photo-267202.jpeg?w=400&h=300&fit=crop", badge: null }
+    ];
+
+    const LATEST_PRODUCTS = [
+        { id: 5, name: "کفش خیابانی اولد اسکول", brand: "Vans Style", price: 1750000, oldPrice: 2290000, image: "https://images.pexels.com/photos/1598500/pexels-photo-1598500.jpeg?w=400&h=300&fit=crop", badge: "۲۴٪" },
+        { id: 6, name: "کفش طبی کایانو", brand: "ASICS Style", price: 3590000, oldPrice: 4490000, image: "https://images.pexels.com/photos/1194420/pexels-photo-1194420.jpeg?w=400&h=300&fit=crop", badge: "۲۰٪" },
+        { id: 7, name: "کفش چرم کلاسیک", brand: "Reebok Style", price: 1990000, oldPrice: null, image: "https://images.pexels.com/photos/1464624/pexels-photo-1464624.jpeg?w=400&h=300&fit=crop", badge: null },
+        { id: 8, name: "کفش کالج ۵۵۰", brand: "New Balance Style", price: 2790000, oldPrice: 3490000, image: "https://images.pexels.com/photos/1464625/pexels-photo-1464625.jpeg?w=400&h=300&fit=crop", badge: "۲۰٪" },
+        { id: 9, name: "کفش اسپرت بافت مدرن", brand: "Nike Style", price: 2250000, oldPrice: null, image: "https://images.pexels.com/photos/2529159/pexels-photo-2529159.jpeg?w=400&h=300&fit=crop", badge: null },
+        { id: 10, name: "کفش رسمی چرب مردانه", brand: "Clarks Style", price: 3290000, oldPrice: 4290000, image: "https://images.pexels.com/photos/1598508/pexels-photo-1598508.jpeg?w=400&h=300&fit=crop", badge: "۲۳٪" }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('realShoeCart')) || [];
+
+    function saveCart() {
+        localStorage.setItem('realShoeCart', JSON.stringify(cart));
+        updateCartUI();
+        updateCartCount();
+    }
+
+    function updateCartCount() {
+        const total = cart.reduce((s, i) => s + i.qty, 0);
+        document.getElementById('cartCount').innerText = total;
+    }
+
+    function updateCartUI() {
+        const container = document.getElementById('cartItemsList');
+        const totalSpan = document.getElementById('cartTotal');
+        if (!container) return;
+        if (cart.length === 0) {
+            container.innerHTML = '<div style="text-align:center; padding:40px; color:gray;">سبد خرید شما خالی است</div>';
+            totalSpan.innerText = '0';
+            return;
+        }
+        let totalPrice = 0;
+        container.innerHTML = '';
+        cart.forEach(item => {
+            totalPrice += item.price * item.qty;
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `
+                <img src="${item.image}" alt="${item.name}">
+                <div style="flex:1"><strong>${item.name}</strong><div style="font-size:12px; color:#888;">${item.brand}</div><div>${item.price.toLocaleString()} تومان</div>
+                <div class="qty-control"><button class="qtyDec" data-id="${item.id}">-</button><span>${item.qty}</span><button class="qtyInc" data-id="${item.id}">+</button></div>
+                <button class="removeItem" data-id="${item.id}" style="background:none; border:none; color:#c0392b; font-size:12px;">حذف</button></div>
+            `;
+            container.appendChild(div);
+        });
+        totalSpan.innerText = totalPrice.toLocaleString();
+
+        document.querySelectorAll('.qtyDec').forEach(btn => btn.addEventListener('click', () => modifyQty(parseInt(btn.dataset.id), -1)));
+        document.querySelectorAll('.qtyInc').forEach(btn => btn.addEventListener('click', () => modifyQty(parseInt(btn.dataset.id), 1)));
+        document.querySelectorAll('.removeItem').forEach(btn => btn.addEventListener('click', () => removeFromCart(parseInt(btn.dataset.id))));
+    }
+
+    function modifyQty(id, delta) {
+        const idx = cart.findIndex(i => i.id === id);
+        if (idx !== -1) {
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveCart();
+        }
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(i => i.id !== id);
+        saveCart();
+    }
+
+    function addToCart(product) {
+        const exists = cart.find(i => i.id === product.id);
+        if (exists) exists.qty++;
+        else cart.push({ ...product, qty: 1 });
+        saveCart();
+        openCart();
+    }
+
+    function openCart() {
+        document.getElementById('cartSidebar').classList.add('open');
+        document.getElementById('cartOverlay').style.visibility = 'visible';
+        document.getElementById('cartOverlay').style.opacity = '1';
+    }
+    function closeCart() {
+        document.getElementById('cartSidebar').classList.remove('open');
+        document.getElementById('cartOverlay').style.visibility = 'hidden';
+        document.getElementById('cartOverlay').style.opacity = '0';
+    }
+
+    function renderProducts() {
+        const featuredGrid = document.getElementById('featuredGrid');
+        const latestGrid = document.getElementById('latestGrid');
+        
+        featuredGrid.innerHTML = '';
+        latestGrid.innerHTML = '';
+        
+        FEATURED_PRODUCTS.forEach(p => {
+            const card = createProductCard(p);
+            featuredGrid.appendChild(card);
+        });
+        
+        LATEST_PRODUCTS.forEach(p => {
+            const card = createProductCard(p);
+            latestGrid.appendChild(card);
+        });
+    }
+
+    function createProductCard(p) {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <div class="product-img">
+                ${p.badge ? `<span class="badge">-${p.badge}</span>` : ''}
+                <span class="brand-badge">${p.brand}</span>
+                <img src="${p.image}" alt="${p.name}" loading="lazy">
+            </div>
+            <div class="product-info">
+                <div class="product-title">${p.name}</div>
+                <div class="price"><span class="current-price">${p.price.toLocaleString()} تومان</span>${p.oldPrice ? `<span class="old-price">${p.oldPrice.toLocaleString()}</span>` : ''}</div>
+                <button class="add-cart" data-id="${p.id}">➕ افزودن به سبد خرید</button>
+            </div>
+        `;
+        const btn = card.querySelector('.add-cart');
+        btn.addEventListener('click', () => addToCart(p));
+        return card;
+    }
+
+    const checkoutModal = document.getElementById('checkoutModal');
+    const finalTotalSpan = document.getElementById('finalTotal');
+    const successMsg = document.getElementById('successMsg');
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+        if (cart.length === 0) { alert('سبد خرید شما خالی است'); return; }
+        const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+        finalTotalSpan.innerText = total.toLocaleString();
+        checkoutModal.classList.add('open');
+        document.getElementById('cartOverlay').style.visibility = 'visible';
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+        checkoutModal.classList.remove('open');
+        document.getElementById('cartOverlay').style.visibility = 'hidden';
+        successMsg.style.display = 'none';
+    });
+
+    document.getElementById('cartOverlay').addEventListener('click', () => { closeCart(); checkoutModal.classList.remove('open'); });
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+
+    document.querySelectorAll('.shopNowBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelector('.products-section').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (cart.length === 0) { alert('سبد خرید خالی است'); return; }
+        const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+        successMsg.innerHTML = `✅ سفارش شما ثبت شد! مبلغ ${total.toLocaleString()} تومان کارت به کارت شود.`;
+        successMsg.style.display = 'block';
+        cart = [];
+        saveCart();
+        setTimeout(() => {
+            checkoutModal.classList.remove('open');
+            document.getElementById('cartOverlay').style.visibility = 'hidden';
+            alert('سفارش با موفقیت ثبت شد، کارشناسان تماس می‌گیرند.');
+            successMsg.style.display = 'none';
+        }, 2000);
+    });
+
+    new Swiper('.heroSwiper', {
+        slidesPerView: 1,
+        autoplay: { delay: 4000, disableOnInteraction: false },
+        pagination: { el: '.swiper-pagination', clickable: true },
+        loop: true
+    });
+
+    renderProducts();
+    updateCartUI();
+    updateCartCount();
+</script>
+</body>
+</html>
